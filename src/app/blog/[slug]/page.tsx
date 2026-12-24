@@ -15,7 +15,11 @@ import { TagList } from "@/components/Tag";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+  const posts = getAllPosts();
+  // Static export refuses a route with no params, so with every post in draft
+  // emit one unlinked path that renders the 404 page.
+  if (posts.length === 0) return [{ slug: "none" }];
+  return posts.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata(

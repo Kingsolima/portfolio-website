@@ -88,8 +88,8 @@ export type Terminal = {
 };
 
 export const site = {
-  /** Used for <title>, OG tags and the canonical URL. Set to your real domain. */
-  url: "https://example.com",
+  /** Used for <title>, OG tags and the canonical URL. Must match the live domain. */
+  url: "https://omarsol.dev",
   name: "Omar Soliman",
   /** Short mono identifier shown in the nav. */
   handle: "OMAR.SOLIMAN",

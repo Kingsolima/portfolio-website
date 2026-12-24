@@ -3,7 +3,7 @@ title: Agent Firewall
 summary: A security layer for AI agents. It checks every action an agent tries to take against what the user actually asked for, then allows it, holds it for a human, or blocks it.
 role: Owned the reasoning engine
 team: "3 people"
-dates: "[TODO: e.g. March 2026, built in N days at EVENT]"
+dates: ""
 status: complete
 featured: true
 order: 1
@@ -20,7 +20,7 @@ links:
 
 **An in-line security layer for AI agents.** It sits between an MCP host and its tool servers, intercepts every tool call before it runs, and asks a different question from a blocklist: not "is this action forbidden?" but "is this action consistent with what the user actually asked for?"
 
-Three-person team, [TODO: N days, EVENT, MONTH 2026]. I owned the reasoning engine, which is the part that makes the decisions.
+Built by a three-person team. I owned the reasoning engine, which is the part that makes the decisions.
 
 ## At a glance
 
@@ -54,8 +54,6 @@ MCP host ──tools/call──▶ stdio proxy ──POST /analyze──▶ reas
 ```
 
 The system is two processes on purpose. The **proxy** is an MCP stdio server the host spawns in place of the real tool server; it intercepts `tools/call`, sends it to the engine, routes the decision, and writes the audit record. The **reasoning engine** is a FastAPI service exposing `POST /analyze`. Splitting them means the slow, LLM-bound reasoning path can never stall the proxy's fail-safe path: if the engine is unreachable, the proxy blocks. A broken brain is a red flag, not a green light.
-
-[TODO: name who built what. e.g. "NAME built the proxy and the host integration; NAME built the clearance board and the Supabase audit log; I built everything under `src/pipeline/`."]
 
 ### My part: the reasoning engine
 

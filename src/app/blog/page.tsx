@@ -24,9 +24,7 @@ export default function BlogIndexPage() {
         <HudPanel className="p-8 text-center">
           <p className="hud-label text-amber-dim">No transmissions yet</p>
           <p className="mt-2 text-sm text-muted">
-            Add an <code className="font-mono text-amber">.mdx</code> file to{" "}
-            <code className="font-mono text-amber">content/blog/</code> to publish
-            the first one.
+            The first post is still being written.
           </p>
         </HudPanel>
       ) : (
