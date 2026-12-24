@@ -21,7 +21,7 @@ export function Footer() {
             className="hover:text-amber"
             download
           >
-            resume.pdf
+            resume
           </a>
         </p>
       </div>

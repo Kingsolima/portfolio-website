@@ -5,8 +5,8 @@
  * Blog posts live separately as MDX files in `content/blog/`.
  * Projects live separately as MDX files in `content/projects/`; their
  * frontmatter feeds the index cards and the page headers.
- * The resume PDF is built from `resume/resume.tex` by `npm run resume`
- * and lands at `public/resume.pdf`.
+ * The resume PDF is `public/Omar_Soliman_Software_Engineering_Resume.pdf`.
+ * `npm run resume` overwrites it from `resume/resume.tex`, which is older.
  * The hologram portrait (optional) lives at `public/portrait.png`.
  */
 
@@ -179,17 +179,17 @@ export const site = {
   experience: [
     {
       company: "Gestalt Communications",
-      role: "AI Engineer Intern",
+      role: "Software Engineer Intern",
       start: "Jul 2026",
       end: null,
       location: "Oakville, Ontario",
       bullets: [
-        "Built a pipeline that collects United Nations procurement notices and contract awards and flags the bidding opportunities that fit Gestalt's services, backfilling 280k+ records through a rate limited PostgreSQL job queue.",
-        "Added document search: it pulls text from tender PDFs and Word files (with OCR for scanned pages), splits it into chunks, and stores Vertex AI embeddings in pgvector so documents can be searched by meaning.",
-        "Made it safe to fail: workers claim jobs on leases, so a crashed worker's job gets picked up again, and checkpoints let a failed run resume where it stopped instead of starting over.",
-        "Deployed it on GCP with Terraform (Cloud Run Jobs, Cloud SQL, Cloud Storage, Secret Manager, alerts), with CI running PostgreSQL integration tests, lint and type checks.",
+        "Built an automated procurement pipeline processing 280K+ UN contract records with zero storage failures, using semantic retrieval to eliminate 95% of candidate LLM scoring calls.",
+        "Designed a PostgreSQL-backed job queue with non-blocking task acquisition, automatic crash recovery, and idempotent retries, removing the need for an external message broker.",
+        "Parallelized data collection across 25 Terraform-managed VMs based on measured per-IP rate limits, reducing backfill time from a projected 41.5 hours to 12.5 hours.",
+        "Deployed seven Cloud Run jobs from a single Docker image using Terraform, with GitHub Actions CI running 450+ tests, static analysis, and database integration tests on every push.",
       ],
-      tags: ["Python", "PostgreSQL", "pgvector", "GCP", "Terraform"],
+      tags: ["Python", "PostgreSQL", "pgvector", "GCP", "Terraform", "Docker"],
     },
     {
       company: "Swish Solar",
@@ -198,60 +198,78 @@ export const site = {
       end: "May 2026",
       location: "Waterloo, Ontario",
       bullets: [
-        "Sole engineer on a Python tool that turns raw solar farm sensor and weather data into monthly performance and data quality PDF reports, replacing manual reporting.",
-        "Detected underperforming equipment with Isolation Forest, using efficiency based features instead of raw power, so normal sunrise and sunset dips stopped setting off false alarms.",
-        "Labelled each fault by type and severity with a recommended fix, and grouped daylight stretches of zero output into single outage events, so operators see what to act on first.",
+        "Engineered an end-to-end Python ETL pipeline as the sole engineer for a 378 kW solar plant, generating 33 KPIs, interactive dashboards, and monthly PDF reports in 7 seconds after warm-up.",
+        "Built schema-tolerant ingestion that auto-converts units, normalizes timestamps, and infers sampling intervals.",
+        "Accelerated outage detection by at least 20× over a row-by-row baseline, correcting reported uptime from 100% to 97.6% and resolving a calculation error that overstated energy production by 3×.",
       ],
-      tags: ["Python", "pandas", "scikit-learn"],
+      tags: ["Python", "pandas", "ETL"],
     },
   ] satisfies Experience[],
 
   resume: {
-    /** Path under /public. Replace the placeholder PDF with your real one. */
-    pdf: "/resume.pdf",
+    /** Path under /public. The filename is what visitors download. */
+    pdf: "/Omar_Soliman_Software_Engineering_Resume.pdf",
     summary:
-      "Computer science student at Western University and AI engineer intern at Gestalt Communications. I build the systems behind AI features: pipelines that pull in and process data, job queues that recover when things fail, and the cloud setup and tests that keep it all running. Looking for a Summer 2027 software engineering internship.",
+      "Computer science student at Western University and software engineer intern at Gestalt Communications. I build the systems behind AI features: pipelines that pull in and process data, job queues that recover when things fail, and the cloud setup and tests that keep it all running. Looking for a Summer 2027 software engineering internship.",
     skills: [
       {
         group: "Languages",
-        items: ["Python", "SQL", "Java", "C++", "JavaScript", "Bash"],
+        items: [
+          "Python",
+          "TypeScript",
+          "JavaScript",
+          "SQL",
+          "Java",
+          "C++",
+          "Bash",
+        ],
       },
       {
-        group: "Frameworks",
+        group: "Libraries & Frameworks",
         items: [
-          "FastAPI",
           "React",
+          "Node.js",
+          "Express",
+          "FastAPI",
+          "REST APIs",
           "Pydantic",
           "asyncio",
-          "Playwright",
           "pandas",
-          "NumPy",
-          "seaborn",
         ],
       },
       {
-        group: "AI & ML",
+        group: "Tools",
         items: [
-          "Claude API",
-          "Vertex AI Embeddings",
-          "Google Document AI",
-          "scikit-learn",
-          "XGBoost",
-        ],
-      },
-      {
-        group: "Cloud & Tools",
-        items: [
-          "GCP",
           "PostgreSQL",
           "MySQL",
-          "pgvector",
+          "SQLite",
+          "Firestore",
           "Supabase",
-          "Terraform",
+          "pgvector",
+          "Redis",
+          "GCP",
+          "AWS",
+          "Firebase",
           "Docker",
-          "Git",
+          "Terraform",
           "GitHub Actions",
+          "Git",
           "Linux",
+          "pytest",
+          "mypy",
+          "Ruff",
+        ],
+      },
+      {
+        group: "AI/ML",
+        items: [
+          "PyTorch",
+          "scikit-learn",
+          "Claude API",
+          "MCP",
+          "embeddings",
+          "vector search",
+          "Claude Code",
         ],
       },
     ] satisfies SkillGroup[],
@@ -260,7 +278,8 @@ export const site = {
         school: "Western University, London, Ontario",
         degree: "B.Sc. Computer Science",
         years: "2024 to 2028 (expected)",
-        notes: "Dean's Honour List.",
+        notes:
+          "Dean's Honour List. Relevant coursework: Data Structures & Algorithms, Object-Oriented Design, Databases, Operating Systems.",
       },
     ] satisfies Education[],
     certifications: [] as string[],

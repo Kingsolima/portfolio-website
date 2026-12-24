@@ -15,22 +15,22 @@ confidential: true
 draft: false
 links: {}
 metric:
-  value: "25k+"
-  label: "text messages sent (MMS, with images) across six waves for voter outreach and volunteer recruiting"
+  value: "26.6K+"
+  label: "text messages accepted by Twilio across 13 send campaigns, for voter outreach and volunteer recruiting"
 ---
 
 {/*
 CLIENT WORK. Gestalt approved a conceptual write-up (Sep 2026): no code, no repo, no client name. Still open:
 - Keep the campaign unnamed. "A municipal mayoral campaign in Ontario" is already on the resume; stop there.
 - Every number below comes from your own notes. Re-check them against the SQLite records before they go live.
-- MMS total updated to 25k+ (Oct 2026). Six waves so far. Fill in the per-wave breakdown from the records. Lawn sign opt-ins removed for now.
+- Totals match the resume (Dec 2026): 26.6K+ Twilio-accepted messages, 13 campaigns. "Accepted" is not "delivered"; keep the distinction.
 */}
 
 **A Python CLI that ran the text-message side of a municipal mayoral campaign's voter outreach.** Built as a client project during my internship at Gestalt Communications, and operated by me through every send wave. No repository is public, because it was built for a client; this page describes the design.
 
 ## At a glance
 
-- **25k+ text messages** (MMS, with images) sent across six waves so far for voter outreach and volunteer recruitment
+- **26.6K+ text messages** accepted by Twilio across 13 send campaigns, for voter outreach and volunteer recruitment
 - **90% confirmed delivered** in the first wave, counted from carrier delivery status rather than provider acceptance
 - **Built to never double-send**, across every wave and any number of restarts
 
@@ -69,7 +69,7 @@ contact list + campaign copy
 
 | Measure | Result |
 |---|---|
-| Text messages sent, six waves | 25k+ |
+| Text messages accepted by Twilio, 13 send campaigns | 26.6K+ |
 | Confirmed delivered, first wave | 90% |
 
 **What the numbers do not say.** Delivery status is the carrier's word, and "delivered" means the handset acknowledged receipt, not that anyone read it.
